@@ -1,11 +1,12 @@
 # Profilazione degli Stili di Vita e Rischio Obesità
-**Analisi esplorativa e clustering non supervisionato delle abitudini quotidiane**
+**Analisi esplorativa e clustering delle abitudini quotidiane e delle condizioni fisiche**
 
 ## Panoramica
-Questo progetto analizza la relazione tra abitudini alimentari, attività fisica, utilizzo dei trasporti e condizioni fisiche per individuare profili comportamentali ricorrenti nella popolazione.
-L'obiettivo non è ricalcolare l'Indice di Massa Corporea (BMI), ma verificare se emergano gruppi naturali basati sullo stile di vita indipendentemente dall'etichetta clinica.
+Questo progetto analizza la relazione tra abitudini alimentari, attività fisica, utilizzo dei trasporti e caratteristiche demografiche per individuare profili comportamentali ricorrenti nella popolazione.
 
-**Domanda di ricerca:** è possibile individuare profili ricorrenti di stile di vita e capire in che misura corrispondono alle fasce mediche di obesità?
+Il progetto utilizza il dataset *Estimation of Obesity Levels Based On Eating Habits and Physical Condition* (UCI Machine Learning Repository) e combina analisi esplorativa (EDA), visualizzazione dei dati, clustering non supervisionato e una controprova supervisionata.
+
+**Domanda di ricerca:** è possibile individuare gruppi di individui che presentano stili di vita simili e verificare se tali profili comportamentali corrispondono alle diagnosi cliniche basate sul BMI?
 
 ## Dati e metodologia
 
@@ -13,22 +14,43 @@ L'obiettivo non è ricalcolare l'Indice di Massa Corporea (BMI), ma verificare s
 | :--- | :--- |
 | **Dataset** | Estimation of Obesity Levels Based On Eating Habits and Physical Condition (UCI) |
 | **Osservazioni** | 2.111 soggetti |
-| **Variabili originali** | 17 |
-| **Clustering** | K-Means |
+| **Variabili originali** | 17 (abitudini alimentari, attività fisica, dati fisici e demografici) |
+| **Clustering** | K-Means (`K = 7`) |
 | **Visualizzazione multidimensionale** | PCA (Principal Component Analysis) |
-| **Verifica supervisionata** | Random Forest Classifier (Accuratezza > 95%) |
+| **Controprova supervisionata** | Random Forest Classifier (Accuratezza: 95,5%) |
 
-Le attività principali comprendono la pulizia e codifica delle variabili (One-Hot / Ordinal Encoding e standardizzazione), l'analisi esplorativa (EDA), il clustering con **K-Means**, la proiezione tramite **PCA**, la valutazione rispetto alle classi reali tramite **Adjusted Rand Index (ARI = 0,21)** e una controprova supervisionata con **Random Forest**.
+Le attività principali comprendono il controllo della qualità del dataset, l'analisi delle distribuzioni delle variabili, il confronto tra abitudini quotidiane e classi cliniche, la codifica e standardizzazione delle feature (`StandardScaler`), l'applicazione di K-Means (con e senza normalizzazione), la proiezione tramite PCA e il confronto con le etichette reali tramite Silhouette Score, Adjusted Rand Index (ARI) e Random Forest.
 
 ## Risultati principali
-* **Separazione basata sugli stili di vita:** K-Means raggruppa le persone in base alle abitudini quotidiane (es. giovani pendolari che usano i mezzi pubblici vs adulti più sedentari) piuttosto che sulle sole soglie cliniche.
-* **Confronto con le diagnosi reali (`ARI = 0,21`):** La bassa corrispondenza con le 7 classi di obesità dimostra che persone con peso simile possono avere stili di vita molto diversi (fatta eccezione per l'obesità grave, che forma un cluster più compatto).
-* **Controprova supervisionata (`Accuratezza = 95,5%`):** Un modello Random Forest prevede quasi perfettamente la diagnosi medica affidandosi soprattutto al **Peso**, confermando che le etichette cliniche dipendono quasi esclusivamente dalla formula del **BMI**.
+L'analisi individua sette profili comportamentali descrittivi (ottenuti sui dati normalizzati):
+
+| Cluster | Profilo interpretativo |
+| :--- | :--- |
+| **C0** | Nicchia bici/moto (~75 kg) |
+| **C1** | Donne normopeso (~60 kg) |
+| **C2** | Uomini giovani mezzi pubblici |
+| **C3** | Attivi a piedi (~71 kg) |
+| **C4** | Donne obesità (~114 kg) |
+| **C5** | Giovani attive (~62 kg) |
+| **C6** | Adulti ~34 anni in auto |
+
+* **Impatto della normalizzazione (`Silhouette` e `ARI`):**
+  * **Senza normalizzazione (`Silhouette = 0,444` | `ARI = 0,315`):** I cluster appaiono più separati e più vicini alle diagnosi cliniche solo perché la scala del **Peso** domina sulle altre variabili.
+  * **Con normalizzazione (`Silhouette = 0,121` | `ARI = 0,199`):** Dando lo stesso peso a tutte le variabili, la separazione cala (tipico dei dati comportamentali sovrapposti) e la concordanza con il BMI diminuisce, facendo emergere gruppi basati sugli **stili di vita reali**.
+* **Verifica supervisionata (`Accuratezza = 95,5%`):** Un classificatore Random Forest prevede quasi perfettamente la diagnosi medica affidandosi soprattutto al **Peso**, confermando che le classi cliniche dipendono dalla formula matematica del BMI mentre solo il clustering normalizzato fa emergere le abitudini quotidiane.
 
 ## Conclusioni e limiti
-I risultati mostrano che il clustering non supervisionato è efficace per scoprire profili comportamentali nascosti dietro al peso corporeo, mentre un approccio supervisionato si limita a ricostruire la formula matematica del BMI.
-L'analisi risente della natura parzialmente sintetica del dataset e della forte prevalenza di soggetti giovani nella fascia universitaria.
+I risultati suggeriscono che nel dataset esistono profili ricorrenti di stile di vita indipendenti dal solo peso corporeo, ma non costituiscono una diagnosi medica né permettono di prevedere l'insorgenza clinica dell'obesità.
+
+Bisogna inoltre considerare tre limiti dei dati:
+* I cluster non sono nettamente separati ma si sovrappongono in parte.
+* La maggior parte dei partecipanti sono studenti universitari giovani.
+* Le risposte sulle abitudini sono auto-dichiarate tramite questionario.
 
 ## Documentazione
-* `docs/` – Presentazione del progetto
-* `notebooks/` – Notebook Python con l'analisi completa
+* [Presentazione del progetto](docs/)
+* [Notebook di analisi](notebooks/)
+
+## Dataset e fonti
+* [UCI Machine Learning Repository – Estimation of Obesity Levels Dataset](https://archive.ics.uci.edu/dataset/544/estimation+of+obesity+levels+based+on+eating+habits+and+physical+condition)
+* Palechor, F. M., & de la Hoz Manotas, A. (2019). *Dataset for estimation of obesity levels based on eating habits and physical condition in individuals from Colombia, Peru and Mexico*. Data in Brief, 25, 104344.
