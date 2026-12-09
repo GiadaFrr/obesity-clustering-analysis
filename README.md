@@ -19,7 +19,7 @@ Il progetto utilizza il dataset *Estimation of Obesity Levels Based On Eating Ha
 | **Visualizzazione multidimensionale** | PCA (Principal Component Analysis) |
 | **Controprova supervisionata** | Random Forest Classifier (Accuratezza: 95,5%) |
 
-Le attività principali comprendono il controllo della qualità del dataset, l'analisi delle distribuzioni delle variabili, il confronto tra abitudini quotidiane e classi cliniche, la codifica e standardizzazione delle feature (`StandardScaler`), l'applicazione di K-Means (con e senza normalizzazione), la proiezione tramite PCA e il confronto con le etichette reali tramite Silhouette Score, Adjusted Rand Index (ARI) e Random Forest.
+Le attività principali comprendono il controllo della qualità del dataset, l'analisi delle distribuzioni delle variabili, il confronto tra abitudini quotidiane e classi cliniche, la codifica e standardizzazione delle feature, l'applicazione di K-Means (con e senza normalizzazione), la proiezione tramite PCA e il confronto con le etichette reali tramite Silhouette Score, Adjusted Rand Index (ARI) e Random Forest.
 
 ## Risultati principali
 L'analisi individua sette profili comportamentali descrittivi (ottenuti sui dati normalizzati):
@@ -35,8 +35,8 @@ L'analisi individua sette profili comportamentali descrittivi (ottenuti sui dati
 | **C6** | Adulti ~34 anni in auto |
 
 * **Impatto della normalizzazione (`Silhouette` e `ARI`):**
-  * **Senza normalizzazione (`Silhouette = 0,444` | `ARI = 0,315`):** I cluster appaiono più separati e più vicini alle diagnosi cliniche solo perché la scala del **Peso** domina sulle altre variabili.
-  * **Con normalizzazione (`Silhouette = 0,121` | `ARI = 0,199`):** Dando lo stesso peso a tutte le variabili, la separazione cala (tipico dei dati comportamentali sovrapposti) e la concordanza con il BMI diminuisce, facendo emergere gruppi basati sugli **stili di vita reali**.
+  * **Senza normalizzazione (`Silhouette = 0,445` | `ARI = 0,315`):** I cluster appaiono più separati e più vicini alle diagnosi cliniche solo perché la scala del **Peso** domina sulle altre variabili.
+  * **Con normalizzazione (`Silhouette = 0,132` | `ARI = 0,214`):** Dando lo stesso peso a tutte le variabili, la separazione cala (tipico dei dati comportamentali sovrapposti) e la concordanza con il BMI diminuisce, facendo emergere gruppi basati sugli **stili di vita reali**.
 * **Verifica supervisionata (`Accuratezza = 95,5%`):** Un classificatore Random Forest prevede quasi perfettamente la diagnosi medica affidandosi soprattutto al **Peso**, confermando che le classi cliniche dipendono dalla formula matematica del BMI mentre solo il clustering normalizzato fa emergere le abitudini quotidiane.
 
 ## Conclusioni e limiti
