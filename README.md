@@ -69,13 +69,13 @@ Bisogna inoltre considerare quattro limiti dei dati:
 3. **BMI Formula & Clinical Thresholds:** [World Health Organization (WHO) – Body Mass Index (BMI)](https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index)
 
 ### Preprocessing e Bilanciamento Dati
-4. **SMOTE (Synthetic Data):** [Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). *SMOTE: Synthetic Minority Over-sampling Technique*. Journal of Artificial Intelligence Research, 16, 321–357.](https://doi.org/10.1613/jair.953)
-5. **Scikit-learn Library:** [Pedregosa, F., et al. (2011). *Scikit-learn: Machine Learning in Python*. Journal of Machine Learning Research, 12, 2825–2830.](https://jmlr.org/papers/v12/pedregosa11a.html)
+4. **SMOTE (Synthetic Data):** [Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). *SMOTE: Synthetic Minority Over-sampling Technique*. Journal of Artificial Intelligence Research.](https://doi.org/10.1613/jair.953)
+5. **Scikit-learn Library:** [Pedregosa, F., et al. (2011). *Scikit-learn: Machine Learning in Python*. Journal of Machine Learning Research.](https://jmlr.org/papers/v12/pedregosa11a.html)
 6. **Preprocessing (`StandardScaler` & `OneHotEncoder`):** [Scikit-learn Preprocessing Documentation](https://scikit-learn.org/stable/modules/preprocessing.html)
 
 ### Clustering e Riduzione della Dimensionalità
 7. **K-Means Clustering:** [Scikit-learn `KMeans` Documentation](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html) *(MacQueen, 1967)*
-8. **Silhouette Score:** [Rousseeuw, P. J. (1987). *Silhouettes: a graphical aid to the interpretation and validation of cluster analysis*. Journal of Computational and Applied Mathematics, 20, 53–65.](https://doi.org/10.1016/0377-0427(87)90125-7)
+8. **Silhouette Score:** [Rousseeuw, P. J. (1987). *Silhouettes: a graphical aid to the interpretation and validation of cluster analysis*. Journal of Computational and Applied Mathematics.](https://doi.org/10.1016/0377-0427(87)90125-7)
 9. **Principal Component Analysis (PCA):** [Scikit-learn PCA Documentation](https://scikit-learn.org/stable/modules/decomposition.html#pca)
 
 ### Valutazione, Alberi Decisionali e Classificazione Supervisionata
