@@ -51,6 +51,23 @@ Bisogna inoltre considerare tre limiti dei dati:
 * [Presentazione del progetto](docs/)
 * [Notebook di analisi](notebooks/)
 
-## Dataset e fonti
-* [UCI Machine Learning Repository – Estimation of Obesity Levels Dataset](https://archive.ics.uci.edu/dataset/544/estimation+of+obesity+levels+based+on+eating+habits+and+physical+condition)
-* Palechor, F. M., & de la Hoz Manotas, A. (2019). *Dataset for estimation of obesity levels based on eating habits and physical condition in individuals from Colombia, Peru and Mexico*. Data in Brief, 25, 104344.
+## References
+
+### Dataset & Clinical Classification (BMI)
+1. **Dataset:** [UCI Machine Learning Repository – Estimation of Obesity Levels Dataset](https://archive.ics.uci.edu/dataset/544/estimation+of+obesity+levels+based+on+eating+habits+and+physical+condition)
+2. **Dataset Paper:** [Palechor, F. M., & de la Hoz Manotas, A. (2019). *Dataset for estimation of obesity levels based on eating habits and physical condition in individuals from Colombia, Peru and Mexico*. Data in Brief, 25, 104344.](https://doi.org/10.1016/j.dib.2019.104344)
+3. **BMI Clinical Thresholds:** [World Health Organization (WHO). (2000). *Obesity: preventing and managing the global epidemic* (WHO Technical Report Series 894).](https://iris.who.int/handle/10665/42330)
+
+### Preprocessing & Data Balancing
+4. **SMOTE (Synthetic Data):** [Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). *SMOTE: Synthetic Minority Over-sampling Technique*. Journal of Artificial Intelligence Research, 16, 321–357.](https://doi.org/10.1613/jair.953)
+5. **Library & Preprocessing (`StandardScaler`, `OneHotEncoder`):** [Pedregosa, F., et al. (2011). *Scikit-learn: Machine Learning in Python*. Journal of Machine Learning Research, 12, 2825–2830.](https://jmlr.org/papers/v12/pedregosa11a.html)
+
+### Clustering & Dimensionality Reduction
+6. **K-Means:** [MacQueen, J. B. (1967). *Some methods for classification and analysis of multivariate observations*. Proceedings of the 5th Berkeley Symposium on Mathematical Statistics and Probability, 1, 281–297.](https://projecteuclid.org/ebooks/berkeley-symposium-on-mathematical-statistics-and-probability/Proceedings-of-the-Fifth-Berkeley-Symposium-on-Mathematical-Statistics-and/chapter/Some-methods-for-classification-and-analysis-of-multivariate-observations/bsmsp/1200512992)
+7. **Silhouette Score:** [Rousseeuw, P. J. (1987). *Silhouettes: a graphical aid to the interpretation and validation of cluster analysis*. Journal of Computational and Applied Mathematics, 20, 53–65.](https://doi.org/10.1016/0377-0427(87)90125-7)
+8. **PCA (Principal Component Analysis):** [Jolliffe, I. T. (2002). *Principal Component Analysis* (2nd ed.). Springer.](https://doi.org/10.1007/b98835)
+
+### Evaluation, Decision Trees & Supervised Classification
+9. **Decision Trees (CART):** [Breiman, L., Friedman, J., Stone, C. J., & Olshen, R. A. (1984). *Classification and Regression Trees*. CRC Press.](https://doi.org/10.1201/9781315139470)
+10. **Adjusted Rand Index (ARI):** [Hubert, L., & Arabie, P. (1985). *Comparing partitions*. Journal of Classification, 2(1), 193–218.](https://doi.org/10.1007/BF01908075)
+11. **Random Forest:** [Breiman, L. (2001). *Random Forests*. Machine Learning, 45(1), 5–32.](https://doi.org/10.1023/A:1010933404324)
