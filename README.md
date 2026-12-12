@@ -60,6 +60,7 @@ Escludendo `Weight` e `Height` per isolare esclusivamente stile di vita e fattor
 
 - **Impatto della rimozione del BMI:** L'allineamento con le fasce cliniche cala ulteriormente (`ARI: 0,214 → 0,172`) e la separazione geometrica resta bassa (`Silhouette: 0,132 → 0,130`).
 - **Ruolo della familiarità e dei trasporti:** Senza il peso, l'albero decisionale divide la popolazione per genere, poi separa le donne in base alla storia familiare di sovrappeso (`C0` vs `C1`) e gli uomini in base all'uso dei mezzi pubblici vs auto (`C6` vs `C3`), mentre la vecchia nicchia bici/moto si sdoppia nei due micro-cluster `C2` (moto) e `C5` (bici).
+- **Matrice di contingenza senza BMI (`ARI = 0,172`):** Anche il profilo più critico (`C1`, donne sedentarie) mescola diagnosi diverse (53,8% obesità di Tipo III contro il 46,2% tra normopeso, sottopeso e sovrappeso), mentre nei tre cluster sedentari (`C1`, `C3`, `C6`) ricadono **125 individui ancora normopeso** (`39`, `20` e `66`), confermando l'utilità del clustering per la prevenzione primaria.
 
 ### 2. Verifica supervisionata e impatto di BMI e SMOTE (Random Forest)
 - **Dataset completo (`95%` di accuratezza):** Il Random Forest prevede con altissima precisione la fascia clinica sul 20% di test, ma l'analisi della *feature importance* mostra che punta quasi tutto su **Peso**, **Età** e **Altezza**, ricostruendo di fatto la formula deterministica del BMI (Peso / Altezza<sup>2</sup>).
