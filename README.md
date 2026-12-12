@@ -1,5 +1,5 @@
-# Profilazione degli Stili di Vita e Rischio Obesità
-**Analisi esplorativa e clustering delle abitudini quotidiane e delle condizioni fisiche**
+# Oltre la Bilancia: Profilazione degli Stili di Vita e Rischio Obesità
+**Analisi della stima di obesità basata su abitudini alimentari e condizioni fisiche**
 
 *Progetto per l'esame di Principi e Modelli della Percezione — Università degli Studi di Milano (UNIMI)*  
 **Autori:** Giulia Forlì, Giada Francia, Joel Alvarez
@@ -9,56 +9,66 @@
 ## Panoramica
 Questo progetto analizza la relazione tra abitudini alimentari, attività fisica, utilizzo dei trasporti e caratteristiche demografiche per individuare profili comportamentali ricorrenti nella popolazione.
 
-Il progetto utilizza il dataset *Estimation of Obesity Levels Based On Eating Habits and Physical Condition* (UCI Machine Learning Repository) e combina analisi esplorativa (EDA), visualizzazione dei dati, clustering non supervisionato e una controprova supervisionata.
+L'analisi utilizza il dataset *Estimation of Obesity Levels Based On Eating Habits and Physical Condition* (UCI Machine Learning Repository) e combina analisi esplorativa (EDA), visualizzazione multidimensionale, clustering non supervisionato (K-Means) e classificazione supervisionata (Random Forest) con una verifica critica su dati sintetici (SMOTE) e variabili antropometriche.
 
-**Domanda di ricerca:** è possibile individuare gruppi di individui che presentano stili di vita simili e verificare se tali profili comportamentali corrispondono alle diagnosi cliniche basate sul BMI?
+**Domanda di ricerca:** è possibile individuare gruppi di individui che presentano stili di vita simili e verificare se le sole abitudini bastano a riconoscere le diagnosi cliniche basate sul BMI?
 
 ## Dati e metodologia
 
 | Elemento | Descrizione |
 | :--- | :--- |
 | **Dataset** | Estimation of Obesity Levels Based On Eating Habits and Physical Condition (UCI) |
-| **Osservazioni** | 2.111 soggetti |
-| **Variabili originali** | 17 (abitudini alimentari, attività fisica, dati fisici e demografici) |
-| **Clustering** | K-Means (`K = 7`) |
-| **Visualizzazione multidimensionale** | PCA (Principal Component Analysis) |
-| **Controprova supervisionata** | Random Forest Classifier (Accuratezza: 95,5%) |
+| **Osservazioni** | 2.111 soggetti (498 casi reali + 1.613 profili sintetici generati tramite SMOTE) |
+| **Variabili** | 16 variabili descrittive + 1 variabile target (`NObeyesdad`, 7 fasce cliniche BMI) |
+| **Preprocessing** | Encoding ordinale (`0–3`), `OneHotEncoder` (variabili nominali), `StandardScaler` |
+| **Clustering** | K-Means (`K = 7`) con interpretazione tramite Decision Tree e PCA |
+| **Classificazione** | Random Forest Classifier (con e senza `Weight`/`Height`, su dataset completo e soli dati reali) |
 
-Le attività principali comprendono il controllo della qualità del dataset, l'analisi delle distribuzioni delle variabili, il confronto tra abitudini quotidiane e classi cliniche, la codifica e standardizzazione delle feature, l'applicazione di K-Means (con e senza normalizzazione), la proiezione tramite PCA e il confronto con le etichette reali tramite Silhouette Score, Adjusted Rand Index (ARI) e Random Forest.
+Le attività principali comprendono il controllo della qualità del dataset, l'analisi esplorativa delle distribuzioni e delle correlazioni, la codifica e standardizzazione delle feature, l'applicazione di K-Means, la proiezione tramite PCA (Biplot e spazio 2D), la matrice di contingenza con Adjusted Rand Index (ARI) e l'analisi di robustezza del Random Forest.
 
 ## Risultati principali
-L'analisi individua sette profili comportamentali descrittivi (ottenuti sui dati normalizzati):
 
-| Cluster | Profilo interpretativo |
-| :--- | :--- |
-| **C0** | Nicchia bici/moto (~75 kg) |
-| **C1** | Donne normopeso (~60 kg) |
-| **C2** | Uomini giovani mezzi pubblici |
-| **C3** | Attivi a piedi (~71 kg) |
-| **C4** | Donne obesità (~114 kg) |
-| **C5** | Giovani attive (~62 kg) |
-| **C6** | Adulti ~34 anni in auto |
+### 1. Segmentazione K-Means (`K = 7`)
+L'analisi individua sette profili comportamentali descrittivi sui dati standardizzati:
 
-- **Impatto della normalizzazione (`Silhouette` e `ARI`):**
-  - **Senza normalizzazione (`Silhouette = 0,445` | `ARI = 0,315`):** I cluster appaiono più separati e più vicini alle diagnosi cliniche solo perché la scala del **Peso** domina sulle altre variabili.
-  - **Con normalizzazione (`Silhouette = 0,132` | `ARI = 0,214`):** Dando lo stesso peso a tutte le variabili, la separazione cala (tipico dei dati comportamentali sovrapposti) e la concordanza con il BMI diminuisce, facendo emergere gruppi basati sugli **stili di vita reali**.
-- **Verifica supervisionata (`Accuratezza = 95,5%`):** Un classificatore Random Forest prevede quasi perfettamente la diagnosi medica affidandosi soprattutto al **Peso**, confermando che le classi cliniche dipendono dalla formula matematica del BMI mentre solo il clustering normalizzato fa emergere le abitudini quotidiane.
+| Cluster | Profilo interpretativo | Caratteristiche principali |
+| :--- | :--- | :--- |
+| **C0** | Nicchia bici/moto (~75 kg) | 18 individui, età ~26 anni, 89% uomini (61% moto, 39% bici) |
+| **C1** | Donne normopeso (~60 kg) | 468 individui, età ~21 anni, 84% donne, 96% mezzi pubblici |
+| **C2** | Uomini giovani sui mezzi pubblici (~92 kg) | 716 individui, età ~22 anni, 97% uomini, 92% mezzi pubblici |
+| **C3** | Attivi a piedi (~71 kg) | 56 individui, età ~22 anni, 62% uomini, 100% a piedi |
+| **C4** | Donne obese (~114 kg) | 390 individui, età ~23 anni, 100% donne, poco sport, molte verdure |
+| **C5** | Giovani attive (~62 kg) | 87 individui, età ~23 anni, 76% donne, tanto sport, molte verdure |
+| **C6** | Adulti in auto (~91 kg) | 376 individui, età ~34 anni, 61% uomini, ~99% in auto |
+
+- **Sovrapposizione tra cluster e diagnosi cliniche (`ARI = 0,214`):** A eccezione dell'obesità di Tipo III (322 su 324 concentrati in `C4`), ogni cluster mescola al suo interno persone normopeso, in sovrappeso e obese.
+- **Ruolo dominante di Peso e Altezza:** Escludendo `Weight` e `Height` dal clustering, l'allineamento con le fasce cliniche scende ulteriormente (`ARI: 0,214 → 0,172`) e la separazione tra gruppi resta bassa (`Silhouette = 0,13`), confermando che le abitudini quotidiane sfumano in modo continuo tra individui con pesi diversi.
+
+### 2. Verifica supervisionata e impatto di BMI e SMOTE (Random Forest)
+- **Dataset completo (`95%` di accuratezza):** Il Random Forest prevede con altissima precisione la fascia clinica sul 20% di test, ma l'analisi della *feature importance* mostra che punta quasi tutto su **Peso**, **Età** e **Altezza**, ricostruendo di fatto la formula deterministica del BMI (Peso / Altezza<sup>2</sup>).
+- **Senza Peso e Altezza su dataset completo (`85,3%`):** L'accuratezza resta artificialmente alta solo perché il modello sfrutta le regolarità create dall'interpolazione sintetica **SMOTE** (che costituisce il 77% del dataset).
+- **Senza Peso e Altezza sui soli 498 casi reali (`58,7%`):** Eliminando sia il BMI sia i dati sintetici, la capacità predittiva sulle sole abitudini crolla al **58,7%**.
 
 ## Conclusioni e limiti
-I risultati suggeriscono che nel dataset esistono profili ricorrenti di stile di vita indipendenti dal solo peso corporeo, ma non costituiscono una diagnosi medica né permettono di prevedere l'insorgenza clinica dell'obesità.
+Le abitudini da sole **non bastano** a classificare la fascia clinica attuale (chi vive allo stesso modo può avere pesi molto diversi) né a stimare il rischio futuro, poiché il dataset rappresenta una fotografia statica. Tuttavia, mentre la classificazione supervisionata serve alla diagnosi clinica, il **clustering non supervisionato** offre un valore operativo per la **prevenzione primaria**, permettendo di intercettare profili ancora normopeso che condividono stili di vita sedentari a rischio (es. giovani sui mezzi pubblici o adulti in auto).
 
-Bisogna inoltre considerare quattro limiti dei dati:
-- **Dati sintetici (SMOTE):** Il 77% delle osservazioni è generato artificialmente per bilanciare le 7 fasce cliniche (solo 498 casi sono reali).
-- **Sovrapposizione dei gruppi:** I cluster non sono nettamente separati ma sfumano l'uno nell'altro.
-- **Campione giovane e locale:** La maggior parte dei partecipanti sono studenti universitari giovani del Sud America.
-- **Dati auto-dichiarati:** Le risposte sulle abitudini sono raccolte tramite questionario online e possono essere soggette a imprecisioni.
+### Limiti principali dello studio
+1. **77% di dati sintetici (SMOTE):** Solo 498 osservazioni sono reali; le restanti 1.613 sono profili interpolati via software per bilanciare le 7 classi.
+2. **Dominanza di Peso e Altezza:** Senza variabili antropometriche calano sia l'allineamento dei cluster (`ARI: 0,214 → 0,172`) sia l'accuratezza del Random Forest (`95% → 85,3%`, fino a `58,7%` sui dati reali).
+3. **Gruppi sovrapposti (`Silhouette = 0,13`):** I profili comportamentali non formano blocchi netti ma sfumano l'uno nell'altro.
+4. **Dati auto-dichiarati:** Dieta e attività fisica provengono da questionari online e possono essere soggetti a bias di autovalutazione.
+5. **Campione locale e giovane:** I dati riguardano prevalentemente giovani (~24 anni) di Colombia, Perù e Messico e non sono generalizzabili all'intera popolazione.
+
+## Supporto e limiti dell'AI nel progetto
+- **Supporto tecnico:** Verifica dei requisiti del dataset (individuazione del bilanciamento SMOTE), scrittura iniziale del codice Python per preprocessing (`OneHotEncoder`, `StandardScaler`), visualizzazioni EDA, K-Means, PCA e Random Forest.
+- **Intervento umano e critico:** Ottimizzazione grafica e leggibilità delle figure, selezione e validazione del numero di cluster (`K = 7`), progettazione della controprova su dati reali senza BMI e interpretazione clinica dei limiti metodologici.
 
 ## Tecnologie utilizzate
 - **Ambiente:** Google Colab (Python 3)
 - **Librerie principali:** `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`
 
 ## Documentazione
-- [Presentazione del progetto](docs/)
+- [Presentazione del progetto (PDF)](docs/Oltre_la_Bilancia.pdf)
 - [Notebook di analisi](notebooks/)
 
 ## References
@@ -69,13 +79,13 @@ Bisogna inoltre considerare quattro limiti dei dati:
 3. **BMI Formula & Clinical Thresholds:** [World Health Organization (WHO) – Body Mass Index (BMI)](https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index)
 
 ### Preprocessing e Bilanciamento Dati
-4. **SMOTE (Synthetic Data):** [Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). *SMOTE: Synthetic Minority Over-sampling Technique*. Journal of Artificial Intelligence Research.](https://doi.org/10.1613/jair.953)
-5. **Scikit-learn Library:** [Pedregosa, F., et al. (2011). *Scikit-learn: Machine Learning in Python*. Journal of Machine Learning Research.](https://jmlr.org/papers/v12/pedregosa11a.html)
+4. **SMOTE (Synthetic Data):** [Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). *SMOTE: Synthetic Minority Over-sampling Technique*. Journal of Artificial Intelligence Research, 16, 321–357.](https://doi.org/10.1613/jair.953)
+5. **Scikit-learn Library:** [Pedregosa, F., et al. (2011). *Scikit-learn: Machine Learning in Python*. Journal of Machine Learning Research, 12, 2825–2830.](https://jmlr.org/papers/v12/pedregosa11a.html)
 6. **Preprocessing (`StandardScaler` & `OneHotEncoder`):** [Scikit-learn Preprocessing Documentation](https://scikit-learn.org/stable/modules/preprocessing.html)
 
 ### Clustering e Riduzione della Dimensionalità
 7. **K-Means Clustering:** [Scikit-learn `KMeans` Documentation](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html) *(MacQueen, 1967)*
-8. **Silhouette Score:** [Rousseeuw, P. J. (1987). *Silhouettes: a graphical aid to the interpretation and validation of cluster analysis*. Journal of Computational and Applied Mathematics.](https://doi.org/10.1016/0377-0427(87)90125-7)
+8. **Silhouette Score:** [Rousseeuw, P. J. (1987). *Silhouettes: a graphical aid to the interpretation and validation of cluster analysis*. Journal of Computational and Applied Mathematics, 20, 53–65.](https://doi.org/10.1016/0377-0427(87)90125-7)
 9. **Principal Component Analysis (PCA):** [Scikit-learn PCA Documentation](https://scikit-learn.org/stable/modules/decomposition.html#pca)
 
 ### Valutazione, Alberi Decisionali e Classificazione Supervisionata
